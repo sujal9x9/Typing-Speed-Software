@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .main {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, blue, purple, white);
+            animation: bgcolor 5s infinite;
+            background-size: 300% 300%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        @keyframes bgcolor {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: floatParticles linear infinite;
+        }
+
+        @keyframes floatParticles {
+            from {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Glassmorphism Effect */
+        .box {
+            width: 80%;
+            max-width: 500px;
+            height: auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typing Effect */
+        #mainheading {
+    font-size: 2vw; /* Adjust size for better visibility */
+    max-width: fit-content;
+    text-align: center;
+    font-weight: bold;
+    overflow: hidden;
+    white-space: nowrap;
+    display: inline-block;
+    border-right: 3px solid white;
+    margin: auto;
+    animation: typing 3s steps(30, end) forwards, blink 0.5s infinite;
+}
+
+/* Typing Effect */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 26ch; } /* Matches the full character count */
+}
+
+/* Blinking Cursor Effect */
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    #mainheading {
+        font-size: 5vw;
+        width: 100%; /* Ensures full text fits */
+    }
+}
+
+
+
+        #para {
+            margin-top: 15px;
+            font-size: 1em;
+            line-height: 1.5;
+            color: white;
+        }
+
+        /* Button Enhancements */
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+            background: black;
+            border: 2px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            top: 20px;
+            text-decoration: dashed;
+        }
+
+        .button:hover {
+            background: linear-gradient(45deg, #6eff3e, #00ff00);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #6eff3e;
+        }
+
+        .button:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="box">
+            <h1 id="mainheading">Welcome to Typing World...</h1>
+            <p id="para">
+                Your ultimate destination to enhance typing speed and accuracy! Challenge yourself with our interactive
+                test, track your progress in real-time, and become a master at fast and accurate typing.
+            </p>
+            <a class="button" href="index.html">Continue as Guest</a>
+        </div>
+    </div>
+
+    <!-- Floating Particles Script -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            let particle = document.createElement("div");
+            particle.classList.add("particle");
+            document.body.appendChild(particle);
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.animationDuration = Math.random() * 5 + 3 + "s";
+        }
+    </script>
+</body>
+
+</html>

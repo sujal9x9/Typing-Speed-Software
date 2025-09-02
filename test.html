@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+      html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Default (Light Mode) */
+body {
+    background-color: #f5f5f5;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #222;
+    color: white;
+}
+
+/* Custom Color Mode */
+body.color-mode {
+    background-color: #ffeb3b;
+    color: #333;
+}
+
+/* Countdown Container */
+#countdown-container {
+    border: 5px solid black;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    text-align: center;
+    width: 50%;
+    margin: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Footer */
+.footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    width: 100%;
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    #themeToggle {
+        position: relative;
+        right: -90px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Typing Speed Test</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="menu_icons">Home</a></li>
+                <li><a href="aboutpage.html" class="menu_icons">About</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">🌗</button>
+        <a href="index.html" class="hamburger"> <i class="ri-home-4-fill"></i></a>
+
+    </header>
+
+
+    <div id="countdown-container">
+        <h1>Get Ready!</h1>
+        <p>Redirecting to the typing test in <span id="countdown">5</span> seconds...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Typing World. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" class="icon_facebook" title="Facebook">
+                    <i class="ri-facebook-circle-fill"></i>
+                </a>
+                <!-- <a href="#" class="icon twitter" title="Twitter"></a> -->
+                <a href="https://www.instagram.com/star_boy_sujal_/" class="icon_instagram" title="Instagram">
+                    <i class="ri-instagram-line"></i>
+                </a>
+                <!-- <a href="#" class="icon linkedin" title="LinkedIn"></a> -->
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let countdown = 5;
+        const countdownElement = document.getElementById("countdown");
+
+        const interval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            if (countdown === 0) {
+                clearInterval(interval);
+                window.location.href = "index.html?fromTest=true";
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>

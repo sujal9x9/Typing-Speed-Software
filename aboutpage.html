@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Typing Speed Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Default (Light Mode) */
+body {
+    background-color: #f5f5f5;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #222;
+    color: white;
+}
+
+/* Custom Color Mode */
+body.color-mode {
+    background-color: #ffeb3b;
+    color: #333;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    position: absolute;
+    right: 70px;
+    top: 30px;
+}
+
+        .container {
+            border: 5px solid black;
+            border-radius: 10px;
+            color: white;
+            margin: 30px;
+            padding: 20px;
+        }
+
+        .webfeatures {
+            padding: 20px;
+            border: 5px solid black;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        #about {
+            flex: 1;
+        }
+
+        /* Ensure footer stays at the bottom */
+        .footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            width: 100%;
+            position: relative;
+            bottom: 0;
+        }
+        
+
+        @media (max-width:768px) {
+            #themeToggle {
+                position: relative;
+                right: -90px;
+            }
+        }
+        .ri-home-4-fill{
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Typing Speed Test</div>
+        <nav>
+            <ul class="nav-links">
+                <a href="index.html" class="menu_icons" class="hamburger"> <i class="ri-home-4-fill"></i></a>
+                <!-- <li><a href="#" class="menu_icons">About</a></li> -->
+            </ul>
+        </nav>
+        <button id="theme-toggle">🌗</button>
+        <a href="index.html" class="hamburger"> <i class="ri-home-4-fill"></i></a>
+
+    </header>
+
+    <section id="about">
+        <div class="container" id="container">
+            <h1>About Our Typing Speed Website</h1>
+            <p>Welcome to our Typing Speed Test website, a platform designed to help users enhance their typing skills.
+                Our interactive tool allows you to measure your words per minute (WPM), accuracy, and overall typing
+                efficiency.</p>
+            <p>We aim to provide an engaging experience that motivates users to improve their speed and precision over
+                time. With dynamic challenges and real-time feedback, our typing test is ideal for beginners and
+                experienced typists alike.</p>
+            <div class="webfeatures" id="webfeatures">
+                <h2>Features:</h2>
+
+                <ul>
+                    <li>Real-time typing speed calculation</li>
+                    <li>Accuracy tracking</li>
+                    <li>Responsive and engaging UI</li>
+                    <li>Dark and light theme options</li>
+                    <li>Mobile-friendly design</li>
+                </ul>
+            </div>
+            <p style="text-align: center;"><strong>Developed by SUJAL JANGRA</strong></p>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Typing World. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" class="icon_facebook" title="Facebook">
+                    <i class="ri-facebook-circle-fill"></i>
+                </a>
+                <!-- <a href="#" class="icon twitter" title="Twitter"></a> -->
+                <a href="https://www.instagram.com/star_boy_sujal_/" class="icon_instagram" title="Instagram">
+                    <i class="ri-instagram-line"></i>
+                </a>
+                <!-- <a href="#" class="icon linkedin" title="LinkedIn"></a> -->
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+// Load saved theme
+let theme = localStorage.getItem("theme") || "light";
+document.body.classList.add(theme);
+updateButtonIcon(theme);
+
+themeToggle.addEventListener("click", () => {
+    if (document.body.classList.contains("light-mode")) {
+        setTheme("dark-mode");
+    } else if (document.body.classList.contains("dark-mode")) {
+        setTheme("color-mode");
+    } else {
+        setTheme("light-mode");
+    }
+});
+
+function setTheme(mode) {
+    document.body.classList.remove("light-mode", "dark-mode", "color-mode");
+    document.body.classList.add(mode);
+    localStorage.setItem("theme", mode);
+    updateButtonIcon(mode);
+}
+
+function updateButtonIcon(mode) {
+    if (mode === "light-mode") {
+        themeToggle.textContent = "🌙"; // Dark mode icon
+        document.getElementById("container").style.border="5px solid black";
+        document.getElementById("container").style.color=" black";
+        document.getElementById("webfeatures").style.border="5px solid black";
+    } else if (mode === "dark-mode") {
+        themeToggle.textContent = "🌈"; // Color mode icon
+        document.getElementById("container").style.border="5px solid black";
+        document.getElementById("container").style.color=" white";
+        document.getElementById("webfeatures").style.border="5px solid black";
+    } else {
+        themeToggle.textContent = "☀️"; // Light mode icon
+        document.getElementById("container").style.border="5px solid white";
+        document.getElementById("webfeatures").style.border="5px solid white";
+    }
+}
+
+    </script>
+</body>
+
+</html>

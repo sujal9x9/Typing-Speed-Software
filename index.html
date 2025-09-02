@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing World</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+  <!-- Google font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="body">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Typing World</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#" class="menu_icons">Home</a></li>
+                <li><a href="#"class="menu_icons">Test</a></li>
+                <li><a href="#"class="menu_icons">About</a></li>
+                <li><a href="#"class="menu_icons">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="themeToggle">🌗</button>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="bg-animation">
+        <div id="main">
+            <div id="div1">
+                <div id="paragraph">
+                    <h1 id="firstheading">Typing Speed Test</h1>
+                    <p id="p1">Press "Start" to begin the test</p>
+                    <form>
+                        <textarea name="input" id="input" rows="5" cols="40" placeholder="Enter your text here..."></textarea>
+                    </form>
+                    
+                    <!-- BUTTONS -->
+                    <div id="buttons">
+                        <button class="button" id="btn1"><span>Start</span></button>
+                        <button class="button" id="btn2" disabled><span>Pause</span></button>
+                        <button class="button" id="btn3"><span>Restart</span></button>
+                        <button class="button" id="submitBtn"><span>Submit</span></button>
+                        <button class="button" id="btn4"><span>Close</span></button>
+                    </div>
+
+                    <!-- RESULTS SECTION -->
+                    <div id="features">
+                        <div class="pg" id="time"><p>Time</p></div>
+                        <div class="pg" id="wordspersec"><p>WPM</p></div>
+                        <div class="pg" id="accuracy"><p>Accuracy</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Footer Section -->
+     <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Typing World. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" class="icon_facebook" title="Facebook">
+                    <i class="ri-facebook-circle-fill"></i>
+                </a>
+                <!-- <a href="#" class="icon twitter" title="Twitter"></a> -->
+                <a href="https://www.instagram.com/star_boy_sujal_/" class="icon_instagram" title="Instagram">
+                    <i class="ri-instagram-line"></i>
+                </a>
+                <!-- <a href="#" class="icon linkedin" title="LinkedIn"></a> -->
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
